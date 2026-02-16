@@ -1,0 +1,80 @@
+import React from 'react'
+import { paivat } from './tools'
+
+const Config = ({ config, setConfig }) => {
+  return (
+    <div>
+      <h3>Näytettävät osat</h3>
+      <div>
+        <label>
+          <input
+            type="checkbox"
+            checked={config.taulukko}
+            onChange={event =>
+              setConfig({ ...config, taulukko: event.target.checked })
+            }
+          />
+          Näytä taulukko
+        </label>
+      </div>
+      <div>
+        <label>
+          <input
+            type="checkbox"
+            checked={config.lista}
+            onChange={event =>
+              setConfig({ ...config, lista: event.target.checked })
+            }
+          />
+          Näytä lista
+        </label>
+      </div>
+      <h3>Taulukossa näkyvät päivät</h3>
+      {paivat.map((p, i) => (
+        <div key={i}>
+          <label>
+            <input
+              type="checkbox"
+              checked={config.paivat[i]}
+              onChange={event =>
+                setConfig({
+                  ...config,
+                  paivat: config.paivat.map((p, j) =>
+                    j === i ? event.target.checked : p
+                  ),
+                })
+              }
+            />
+            {p}
+          </label>
+        </div>
+      ))}
+      <h3>Taulukossa näkyvät ajat</h3>
+      <div>
+        <input
+          type="number"
+          value={config.alkaa}
+          onChange={event =>
+            setConfig({ ...config, alkaa: event.target.valueAsNumber })
+          }
+          style={{ width: '4ch' }}
+          min={0}
+          max={23}
+        />
+        -
+        <input
+          type="number"
+          value={config.loppuu}
+          onChange={event =>
+            setConfig({ ...config, loppuu: event.target.valueAsNumber })
+          }
+          style={{ width: '4ch' }}
+          min={0}
+          max={23}
+        />
+      </div>
+    </div>
+  )
+}
+
+export default Config
