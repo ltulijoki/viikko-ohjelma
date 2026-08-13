@@ -9,7 +9,7 @@ const ViikkoOhjelma = ({ tapahtumat, Tapahtuma, config = {} }) => {
   )
 
   return (
-    <table className="viikkoohjelma">
+    <table className={`viikkoohjelma pv${pv.length}`}>
       <thead>
         <tr>
           <th>Aika</th>
