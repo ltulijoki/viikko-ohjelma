@@ -4,6 +4,18 @@ import { paivat } from './tools'
 const Config = ({ config, setConfig }) => {
   return (
     <div>
+      <div>
+        <label>
+          Taulukon otsikko
+          <br />
+          <input
+            value={config.otsikko}
+            onChange={event =>
+              setConfig({ ...config, otsikko: event.target.value })
+            }
+          />
+        </label>
+      </div>
       <h3>Näytettävät osat</h3>
       <div>
         <label>

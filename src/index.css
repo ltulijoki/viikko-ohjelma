@@ -1,10 +1,16 @@
 body {
   font-family: Arial, Helvetica, sans-serif;
+  margin-top: 0;
 }
 
 table.viikkoohjelma {
   width: 100%;
   border-collapse: collapse;
+}
+
+table.viikkoohjelma caption {
+  font-size: 2em;
+  font-weight: bold;
 }
 
 table.viikkoohjelma td, table.viikkoohjelma th {

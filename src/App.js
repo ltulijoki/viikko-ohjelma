@@ -23,6 +23,7 @@ const App = () => {
   const [tapahtumat, setTapahtumat] = useState([])
   const [henkilot, setHenkilot] = useState([])
   const [config, setConfig] = useState({
+    otsikko: '',
     taulukko: true,
     lista: true,
     paivat: Array(7).fill(true),
@@ -76,6 +77,7 @@ const App = () => {
           <ViikkoOhjelma
             tapahtumat={tapahtumat}
             Tapahtuma={Tapahtuma}
+            otsikko={config.otsikko}
             config={{
               sarakkeet: henkilot.length,
               getSarake,

@@ -1,7 +1,7 @@
 import React from 'react'
 import { paivat, range, taustavari } from './tools'
 
-const ViikkoOhjelma = ({ tapahtumat, Tapahtuma, config = {} }) => {
+const ViikkoOhjelma = ({ tapahtumat, Tapahtuma, otsikko, config = {} }) => {
   const getConf = (avain, oletus) => (avain in config ? config[avain] : oletus)
 
   const pv = Array.from(Array(7).keys()).filter(
@@ -10,6 +10,7 @@ const ViikkoOhjelma = ({ tapahtumat, Tapahtuma, config = {} }) => {
 
   return (
     <table className={`viikkoohjelma pv${pv.length}`}>
+      <caption>{otsikko}</caption>
       <thead>
         <tr>
           <th>Aika</th>
