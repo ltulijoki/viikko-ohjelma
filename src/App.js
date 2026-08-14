@@ -24,6 +24,7 @@ const App = () => {
   const [henkilot, setHenkilot] = useState([])
   const [config, setConfig] = useState({
     otsikko: '',
+    koko: '100',
     taulukko: true,
     lista: true,
     paivat: Array(7).fill(true),
@@ -72,7 +73,7 @@ const App = () => {
         <Config config={config} setConfig={setConfig} />
       </section>
       {config.taulukko && (
-        <section>
+        <section style={{ fontSize: `${config.koko}%` }}>
           <h2 className="eitulostu">Taulukko</h2>
           <ViikkoOhjelma
             tapahtumat={tapahtumat}
