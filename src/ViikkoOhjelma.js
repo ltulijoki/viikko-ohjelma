@@ -57,6 +57,7 @@ const ViikkoOhjelma = ({ tapahtumat, Tapahtuma, otsikko, config = {} }) => {
                           width: `${100 / getConf('sarakkeet', 1)}%`,
                           backgroundColor: t.vari,
                           color: taustavari(t.vari),
+                          borderColor: taustavari(t.vari),
                         }}
                         key={t.id}
                       >
