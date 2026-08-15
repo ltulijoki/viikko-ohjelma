@@ -79,9 +79,10 @@ const Config = ({ config, setConfig }) => {
         <input
           type="number"
           value={config.alkaa}
-          onChange={event =>
+          onChange={event => {
+            if (event.target.valueAsNumber > 23) return
             setConfig({ ...config, alkaa: event.target.valueAsNumber })
-          }
+          }}
           style={{ width: '4ch' }}
           min={0}
           max={23}
@@ -89,13 +90,14 @@ const Config = ({ config, setConfig }) => {
         -
         <input
           type="number"
-          value={config.loppuu}
-          onChange={event =>
-            setConfig({ ...config, loppuu: event.target.valueAsNumber })
-          }
+          value={config.loppuu + 1}
+          onChange={event => {
+            if (event.target.valueAsNumber > 24) return
+            setConfig({ ...config, loppuu: event.target.valueAsNumber - 1 })
+          }}
           style={{ width: '4ch' }}
-          min={0}
-          max={23}
+          min={1}
+          max={24}
         />
       </div>
     </div>
