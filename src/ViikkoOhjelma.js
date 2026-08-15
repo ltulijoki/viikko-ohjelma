@@ -32,7 +32,8 @@ const ViikkoOhjelma = ({ tapahtumat, Tapahtuma, otsikko, config = {} }) => {
                     .map(t => ({
                       ...t,
                       alkaa:
-                        t.alkaa.h < getConf('alkaa', 0)
+                        t.alkaa.h < getConf('alkaa', 0) &&
+                        t.loppuu.h >= getConf('alkaa', 0)
                           ? { h: getConf('alkaa', 0), m: 0 }
                           : t.alkaa,
                       loppuu:
