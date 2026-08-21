@@ -5,9 +5,9 @@ const Config = ({ config, setConfig }) => {
   return (
     <div>
       <h3>Yleinen</h3>
-      <div>
+      <div className="tekstikentta">
         <label>
-          Taulukon otsikko
+          <span className="teksti">Taulukon otsikko</span>
           <input
             value={config.otsikko}
             onChange={event =>
@@ -16,9 +16,9 @@ const Config = ({ config, setConfig }) => {
           />
         </label>
       </div>
-      <div>
+      <div className="tekstikentta">
         <label>
-          Fonttikoko
+          <span className="teksti">Fonttikoko</span>
           <input
             type="number"
             value={config.koko}

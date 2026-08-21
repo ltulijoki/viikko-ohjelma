@@ -58,20 +58,22 @@ const App = () => {
   return (
     <div>
       <h1 className="eitulostu">Viikko-ohjelma</h1>
-      <section className="eitulostu">
-        <h2>Muokkaa</h2>
-        <Muokkaaja
-          tapahtumat={tapahtumat}
-          henkilot={henkilot}
-          getJarjestys={getJarjestys}
-          setTapahtumat={setTapahtumat}
-          setHenkilot={setHenkilot}
-        />
-      </section>
-      <section className="eitulostu">
-        <h2>Asetukset</h2>
-        <Config config={config} setConfig={setConfig} />
-      </section>
+      <div className="jako">
+        <section className="eitulostu">
+          <h2>Asetukset</h2>
+          <Config config={config} setConfig={setConfig} />
+        </section>
+        <section className="eitulostu">
+          <h2>Muokkaa</h2>
+          <Muokkaaja
+            tapahtumat={tapahtumat}
+            henkilot={henkilot}
+            getJarjestys={getJarjestys}
+            setTapahtumat={setTapahtumat}
+            setHenkilot={setHenkilot}
+          />
+        </section>
+      </div>
       {config.taulukko && (
         <section style={{ fontSize: `${config.koko}%` }}>
           <h2 className="eitulostu">Taulukko</h2>

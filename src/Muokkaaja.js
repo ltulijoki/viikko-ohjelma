@@ -190,115 +190,118 @@ const Muokkaaja = ({
   }
 
   return (
-    <div className="jako">
-      <div>
-        Syötä viikko-ohjelma muodossa{' '}
-        <code className="ib">
-          Alkamisaika-loppumisaika Henkilö Tapahtuman nimi
-        </code>{' '}
-        Syötä ajat muodossa <code className="ib">tunnit:minuutit</code> Erota
-        viikonpäivät merkinnällä <code className="ib">;Viikonpäivä</code>
-        <strong style={{ display: 'block' }}>
-          Tämän lomakkeen käyttäminen olemassaolevan rivin muokkaukseen poistaa
-          kyseisen rivin värin ja lisätiedot.
-        </strong>
-        <textarea
-          className="napillinenlaatikko"
-          value={tekstilaatikko}
-          onChange={event => {
-            setTekstilaatikko(event.target.value)
-            tekstilaatikkoRef.current.setCustomValidity('')
-          }}
-          ref={tekstilaatikkoRef}
-        ></textarea>
-        <button onClick={tallenna}>Tallenna</button>
-      </div>
-      <div>
-        <strong>
-          Aloita syöttämällä henkilöiden nimet tähän laatikkoon omille
-          riveilleen
-        </strong>
-        <textarea
-          className="napillinenlaatikko"
-          value={henkilolaatikko}
-          onChange={event => setHenkilolaatikko(event.target.value)}
-        ></textarea>
-        <button onClick={tallennaHenkilot}>Tallenna</button>
-        <table>
-          <thead>
-            <tr>
-              <th>Päivä</th>
-              <th>Alkaa</th>
-              <th>Loppuu</th>
-              <th>Tapahtuman nimi</th>
-              <th>Henkilö</th>
-              <th>Väri</th>
-              <th>Lisätiedot</th>
-            </tr>
-          </thead>
-          <tbody>
-            {tapahtumat.sort(getJarjestys).map(t => (
-              <tr key={t.id}>
-                <td>
-                  <select
-                    value={t.paiva}
-                    onChange={onChange(t, 'paiva', { tyyppi: Number })}
-                  >
-                    {paivat.map((p, i) => (
-                      <option value={i} key={i}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
-                </td>
-                <td>
-                  <input
-                    type="time"
-                    value={muotoileAika(t.alkaa.h, t.alkaa.m, true)}
-                    onChange={onChangeAika(t, 'alkaa')}
-                  />
-                </td>
-                <td>
-                  <input
-                    type="time"
-                    value={muotoileAika(t.loppuu.h, t.loppuu.m, true)}
-                    onChange={onChangeAika(t, 'loppuu')}
-                  />
-                </td>
-                <td>
-                  <input
-                    type="text"
-                    value={t.nimi}
-                    onChange={onChange(t, 'nimi')}
-                  />
-                </td>
-                <td>
-                  <select
-                    value={t.data.hlo}
-                    onChange={onChange(t, 'hlo', { data: true })}
-                  >
-                    {henkilot.map(h => (
-                      <option key={h}>{h}</option>
-                    ))}
-                  </select>
-                </td>
-                <td>
-                  <input
-                    type="color"
-                    value={t.vari}
-                    onChange={onChange(t, 'vari')}
-                  />
-                </td>
-                <td>
-                  <textarea
-                    value={t.data.lisa}
-                    onChange={onChange(t, 'lisa', { data: true })}
-                  ></textarea>
-                </td>
+    <div style={{ textAlign: 'center' }}>
+      <h3>Nimet</h3>
+      <strong>
+        Aloita syöttämällä henkilöiden nimet tähän laatikkoon omille riveilleen
+      </strong>
+      <textarea
+        className="napillinenlaatikko"
+        value={henkilolaatikko}
+        onChange={event => setHenkilolaatikko(event.target.value)}
+      ></textarea>
+      <button onClick={tallennaHenkilot}>Tallenna</button>
+      <div className="jaettulaatikko">
+        <h3 className="laatikonotsikko">Tapahtumat</h3>
+        <div>
+          Syötä viikko-ohjelma muodossa{' '}
+          <code className="ib">
+            Alkamisaika-loppumisaika Henkilö Tapahtuman nimi
+          </code>{' '}
+          Syötä ajat muodossa <code className="ib">tunnit:minuutit</code> Erota
+          viikonpäivät merkinnällä <code className="ib">;Viikonpäivä</code>
+          <strong style={{ display: 'block' }}>
+            Tämän lomakkeen käyttäminen olemassaolevan rivin muokkaukseen
+            poistaa kyseisen rivin värin ja lisätiedot.
+          </strong>
+          <textarea
+            className="napillinenlaatikko"
+            value={tekstilaatikko}
+            onChange={event => {
+              setTekstilaatikko(event.target.value)
+              tekstilaatikkoRef.current.setCustomValidity('')
+            }}
+            ref={tekstilaatikkoRef}
+          ></textarea>
+          <button onClick={tallenna}>Tallenna</button>
+        </div>
+        <div style={{ height: '20em', resize: 'vertical', overflow: 'auto' }}>
+          <table style={{ margin: 'auto' }}>
+            <thead>
+              <tr>
+                <th>Päivä</th>
+                <th>Alkaa</th>
+                <th>Loppuu</th>
+                <th>Tapahtuman nimi</th>
+                <th>Henkilö</th>
+                <th>Väri</th>
+                <th>Lisätiedot</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {tapahtumat.sort(getJarjestys).map(t => (
+                <tr key={t.id}>
+                  <td>
+                    <select
+                      value={t.paiva}
+                      onChange={onChange(t, 'paiva', { tyyppi: Number })}
+                    >
+                      {paivat.map((p, i) => (
+                        <option value={i} key={i}>
+                          {p}
+                        </option>
+                      ))}
+                    </select>
+                  </td>
+                  <td>
+                    <input
+                      type="time"
+                      value={muotoileAika(t.alkaa.h, t.alkaa.m, true)}
+                      onChange={onChangeAika(t, 'alkaa')}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="time"
+                      value={muotoileAika(t.loppuu.h, t.loppuu.m, true)}
+                      onChange={onChangeAika(t, 'loppuu')}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      value={t.nimi}
+                      onChange={onChange(t, 'nimi')}
+                    />
+                  </td>
+                  <td>
+                    <select
+                      value={t.data.hlo}
+                      onChange={onChange(t, 'hlo', { data: true })}
+                    >
+                      {henkilot.map(h => (
+                        <option key={h}>{h}</option>
+                      ))}
+                    </select>
+                  </td>
+                  <td>
+                    <input
+                      type="color"
+                      value={t.vari}
+                      onChange={onChange(t, 'vari')}
+                    />
+                  </td>
+                  <td>
+                    <textarea
+                      value={t.data.lisa}
+                      onChange={onChange(t, 'lisa', { data: true })}
+                    ></textarea>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )
