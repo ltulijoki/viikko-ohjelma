@@ -20,17 +20,44 @@ const Tapahtuma = ({ tapahtuma }) => {
 }
 
 const App = () => {
-  const [tapahtumat, setTapahtumat] = useState([])
-  const [henkilot, setHenkilot] = useState([])
-  const [config, setConfig] = useState({
-    otsikko: '',
-    koko: '100',
-    taulukko: true,
-    lista: true,
-    paivat: Array(7).fill(true),
-    alkaa: 0,
-    loppuu: 23,
-  })
+  const [viikkoohjelmat, setViikkoohjelmat] = useState([
+    {
+      tapahtumat: [],
+      henkilot: [],
+      asetukset: {
+        otsikko: '',
+        koko: '100',
+        taulukko: true,
+        lista: true,
+        paivat: Array(7).fill(true),
+        alkaa: 0,
+        loppuu: 23,
+      },
+    },
+  ])
+  const [valittu, setValittu] = useState(0)
+
+  const tapahtumat = viikkoohjelmat[valittu].tapahtumat
+  const setTapahtumat = uusi =>
+    setViikkoohjelmat(
+      viikkoohjelmat.map((vo, i) =>
+        i === valittu ? { ...vo, tapahtumat: uusi } : vo
+      )
+    )
+  const henkilot = viikkoohjelmat[valittu].henkilot
+  const setHenkilot = uusi =>
+    setViikkoohjelmat(
+      viikkoohjelmat.map((vo, i) =>
+        i === valittu ? { ...vo, henkilot: uusi } : vo
+      )
+    )
+  const config = viikkoohjelmat[valittu].asetukset
+  const setConfig = uusi =>
+    setViikkoohjelmat(
+      viikkoohjelmat.map((vo, i) =>
+        i === valittu ? { ...vo, asetukset: uusi } : vo
+      )
+    )
 
   const getSarake = t => henkilot.indexOf(t.data.hlo)
   const getJarjestys = (a, b) => {
@@ -45,15 +72,13 @@ const App = () => {
   }
 
   useEffect(() => {
-    if (localStorage.henkilot) setHenkilot(JSON.parse(localStorage.henkilot))
-    if (localStorage.tapahtumat)
-      setTapahtumat(JSON.parse(localStorage.tapahtumat))
+    if (localStorage.viikkoohjelmat)
+      setViikkoohjelmat(JSON.parse(localStorage.viikkoohjelmat))
   }, [])
 
   useEffect(() => {
-    localStorage.henkilot = JSON.stringify(henkilot)
-    localStorage.tapahtumat = JSON.stringify(tapahtumat)
-  }, [tapahtumat, henkilot])
+    localStorage.viikkoohjelmat = JSON.stringify(viikkoohjelmat)
+  }, [viikkoohjelmat])
 
   return (
     <div>
