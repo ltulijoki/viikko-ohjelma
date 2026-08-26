@@ -3,7 +3,8 @@ import ViikkoOhjelma from './ViikkoOhjelma'
 import { muotoileAika } from './tools'
 import Muokkaaja from './Muokkaaja'
 import Lista from './Lista'
-import Config from './Config'
+import Config, { asetuslista } from './Config'
+import Valilehdet from './Valilehdet'
 
 const Tapahtuma = ({ tapahtuma }) => {
   return (
@@ -24,15 +25,7 @@ const App = () => {
     {
       tapahtumat: [],
       henkilot: [],
-      asetukset: {
-        otsikko: '',
-        koko: '100',
-        taulukko: true,
-        lista: true,
-        paivat: Array(7).fill(true),
-        alkaa: 0,
-        loppuu: 23,
-      },
+      asetukset: asetuslista(),
     },
   ])
   const [valittu, setValittu] = useState(0)
@@ -71,6 +64,34 @@ const App = () => {
     return henkilot.indexOf(a.data.hlo) - henkilot.indexOf(b.data.hlo)
   }
 
+  const uusi = () => {
+    setViikkoohjelmat(
+      viikkoohjelmat.concat({
+        tapahtumat: [],
+        henkilot: [],
+        asetukset: asetuslista(),
+      })
+    )
+    setValittu(viikkoohjelmat.length)
+  }
+
+  const poista = () => {
+    const uusi = viikkoohjelmat.filter((_, i) => i !== valittu)
+    if (uusi.length < 1) {
+      setViikkoohjelmat([
+        {
+          tapahtumat: [],
+          henkilot: [],
+          asetukset: asetuslista(),
+        },
+      ])
+      setValittu(0)
+      return
+    }
+    if (valittu >= uusi.length) setValittu(uusi.length - 1)
+    setViikkoohjelmat(uusi)
+  }
+
   useEffect(() => {
     if (localStorage.viikkoohjelmat)
       setViikkoohjelmat(JSON.parse(localStorage.viikkoohjelmat))
@@ -83,12 +104,20 @@ const App = () => {
   return (
     <div>
       <h1 className="eitulostu">Viikko-ohjelma</h1>
-      <div className="jako">
-        <section className="eitulostu">
+      <div className="eitulostu">
+        <Valilehdet
+          valilehdet={viikkoohjelmat.map(vo => vo.asetukset.otsikko)}
+          valittu={valittu}
+          klikkaus={setValittu}
+          uusi={uusi}
+        />
+      </div>
+      <div className="jako eitulostu">
+        <section>
           <h2>Asetukset</h2>
-          <Config config={config} setConfig={setConfig} />
+          <Config config={config} setConfig={setConfig} poista={poista} />
         </section>
-        <section className="eitulostu">
+        <section>
           <h2>Muokkaa</h2>
           <Muokkaaja
             tapahtumat={tapahtumat}

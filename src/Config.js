@@ -1,7 +1,7 @@
 import React from 'react'
 import { paivat } from './tools'
 
-const Config = ({ config, setConfig }) => {
+const Config = ({ config, setConfig, poista }) => {
   return (
     <div>
       <h3>Yleinen</h3>
@@ -29,6 +29,17 @@ const Config = ({ config, setConfig }) => {
           % normaalista
         </label>
       </div>
+      <button
+        onClick={() =>
+          window.confirm(
+            config.otsikko
+              ? `Haluatko varmasti poistaa viikko-ohjelman ${config.otsikko}?`
+              : 'Haluatko varmasti poistaa nimettömän viikko-ohjelman?'
+          ) && poista()
+        }
+      >
+        Poista viikko-ohjelma
+      </button>
       <h3>Näytettävät osat</h3>
       <div>
         <label>
@@ -103,5 +114,15 @@ const Config = ({ config, setConfig }) => {
     </div>
   )
 }
+
+export const asetuslista = () => ({
+  otsikko: '',
+  koko: '100',
+  taulukko: true,
+  lista: true,
+  paivat: Array(7).fill(true),
+  alkaa: 0,
+  loppuu: 23,
+})
 
 export default Config
