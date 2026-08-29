@@ -25,6 +25,7 @@ const Config = ({ config, setConfig, poista }) => {
             onChange={event =>
               setConfig({ ...config, koko: event.target.value })
             }
+            style={{ width: '5ch' }}
           />
           % normaalista
         </label>
