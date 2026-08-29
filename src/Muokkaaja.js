@@ -11,8 +11,11 @@ const Muokkaaja = ({
   const [tekstilaatikko, setTekstilaatikko] = useState('')
   const tekstilaatikkoRef = useRef()
   const [henkilolaatikko, setHenkilolaatikko] = useState('')
+  const [tekstilaatikkoaMuokattu, setTekstilaatikkoaMuokattu] = useState(false)
+  const [henkilolaatikkoaMuokattu, setHenkilolaatikkoaMuokattu] =
+    useState(false)
 
-  useEffect(() => {
+  const nollaaTekstilaatikko = () => {
     tapahtumat.sort(getJarjestys)
     let uusi = []
     let paiva
@@ -27,6 +30,10 @@ const Muokkaaja = ({
       )
     }
     setTekstilaatikko(uusi.join('\n'))
+  }
+
+  useEffect(() => {
+    nollaaTekstilaatikko()
   }, [tapahtumat])
   useEffect(() => {
     setHenkilolaatikko(henkilot.join('\n'))
@@ -155,11 +162,13 @@ const Muokkaaja = ({
       })
     }
     setTapahtumat(uusi)
+    setTekstilaatikkoaMuokattu(false)
   }
 
   const tallennaHenkilot = event => {
     event.preventDefault()
     setHenkilot(henkilolaatikko.split('\n'))
+    setHenkilolaatikkoaMuokattu(false)
   }
 
   const onChange =
@@ -198,9 +207,14 @@ const Muokkaaja = ({
       <textarea
         className="napillinenlaatikko"
         value={henkilolaatikko}
-        onChange={event => setHenkilolaatikko(event.target.value)}
+        onChange={event => {
+          setHenkilolaatikko(event.target.value)
+          setHenkilolaatikkoaMuokattu(true)
+        }}
       ></textarea>
-      <button onClick={tallennaHenkilot}>Tallenna</button>
+      <button onClick={tallennaHenkilot} disabled={!henkilolaatikkoaMuokattu}>
+        Tallenna
+      </button>
       <div className="jaettulaatikko">
         <h3 className="laatikonotsikko">Tapahtumat</h3>
         <div>
@@ -219,89 +233,115 @@ const Muokkaaja = ({
             value={tekstilaatikko}
             onChange={event => {
               setTekstilaatikko(event.target.value)
+              setTekstilaatikkoaMuokattu(true)
               tekstilaatikkoRef.current.setCustomValidity('')
             }}
             ref={tekstilaatikkoRef}
           ></textarea>
-          <button onClick={tallenna}>Tallenna</button>
+          <button onClick={tallenna} disabled={!tekstilaatikkoaMuokattu}>
+            Tallenna
+          </button>
         </div>
-        <div style={{ height: '20em', resize: 'vertical', overflow: 'auto' }}>
-          <table style={{ margin: 'auto' }}>
-            <thead>
-              <tr>
-                <th>Päivä</th>
-                <th>Alkaa</th>
-                <th>Loppuu</th>
-                <th>Tapahtuman nimi</th>
-                <th>Henkilö</th>
-                <th>Väri</th>
-                <th>Lisätiedot</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tapahtumat.sort(getJarjestys).map(t => (
-                <tr key={t.id}>
-                  <td>
-                    <select
-                      value={t.paiva}
-                      onChange={onChange(t, 'paiva', { tyyppi: Number })}
-                    >
-                      {paivat.map((p, i) => (
-                        <option value={i} key={i}>
-                          {p}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td>
-                    <input
-                      type="time"
-                      value={muotoileAika(t.alkaa.h, t.alkaa.m, true)}
-                      onChange={onChangeAika(t, 'alkaa')}
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="time"
-                      value={muotoileAika(t.loppuu.h, t.loppuu.m, true)}
-                      onChange={onChangeAika(t, 'loppuu')}
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="text"
-                      value={t.nimi}
-                      onChange={onChange(t, 'nimi')}
-                    />
-                  </td>
-                  <td>
-                    <select
-                      value={t.data.hlo}
-                      onChange={onChange(t, 'hlo', { data: true })}
-                    >
-                      {henkilot.map(h => (
-                        <option key={h}>{h}</option>
-                      ))}
-                    </select>
-                  </td>
-                  <td>
-                    <input
-                      type="color"
-                      value={t.vari}
-                      onChange={onChange(t, 'vari')}
-                    />
-                  </td>
-                  <td>
-                    <textarea
-                      value={t.data.lisa}
-                      onChange={onChange(t, 'lisa', { data: true })}
-                    ></textarea>
-                  </td>
+        {tekstilaatikkoaMuokattu ? (
+          <div>
+            <p style={{ fontSize: '1.5em' }}>
+              Et voi käyttää molempia muokkauslomakkeita yhtäaikaa
+            </p>
+            <p>
+              Käyttääksesi tätä lomaketta tallenna ensin ylempi lomake tai
+              peruuta siihen tekemäsi muutokset.
+            </p>
+            <p>
+              <button
+                style={{ width: 'max-content', margin: 'auto' }}
+                onClick={() => {
+                  nollaaTekstilaatikko()
+                  setTekstilaatikkoaMuokattu(false)
+                }}
+              >
+                Peruuta ylemmän lomakkeen muutokset
+              </button>
+            </p>
+          </div>
+        ) : (
+          <div style={{ height: '20em', resize: 'vertical', overflow: 'auto' }}>
+            <table style={{ margin: 'auto' }}>
+              <thead>
+                <tr>
+                  <th>Päivä</th>
+                  <th>Alkaa</th>
+                  <th>Loppuu</th>
+                  <th>Tapahtuman nimi</th>
+                  <th>Henkilö</th>
+                  <th>Väri</th>
+                  <th>Lisätiedot</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {tapahtumat.sort(getJarjestys).map(t => (
+                  <tr key={t.id}>
+                    <td>
+                      <select
+                        value={t.paiva}
+                        onChange={onChange(t, 'paiva', { tyyppi: Number })}
+                      >
+                        {paivat.map((p, i) => (
+                          <option value={i} key={i}>
+                            {p}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        type="time"
+                        value={muotoileAika(t.alkaa.h, t.alkaa.m, true)}
+                        onChange={onChangeAika(t, 'alkaa')}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="time"
+                        value={muotoileAika(t.loppuu.h, t.loppuu.m, true)}
+                        onChange={onChangeAika(t, 'loppuu')}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        value={t.nimi}
+                        onChange={onChange(t, 'nimi')}
+                      />
+                    </td>
+                    <td>
+                      <select
+                        value={t.data.hlo}
+                        onChange={onChange(t, 'hlo', { data: true })}
+                      >
+                        {henkilot.map(h => (
+                          <option key={h}>{h}</option>
+                        ))}
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        type="color"
+                        value={t.vari}
+                        onChange={onChange(t, 'vari')}
+                      />
+                    </td>
+                    <td>
+                      <textarea
+                        value={t.data.lisa}
+                        onChange={onChange(t, 'lisa', { data: true })}
+                      ></textarea>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   )

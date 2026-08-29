@@ -117,6 +117,13 @@ button:hover {
   color: black;
 }
 
+button:disabled {
+  background-color: gray;
+  color: white;
+  cursor: default;
+  border-color: gray;
+}
+
 textarea.napillinenlaatikko {
   font-size: 1em;
   width: 100%;
