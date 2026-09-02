@@ -4,6 +4,7 @@ import { muotoileAika, paivat } from './tools'
 const Muokkaaja = ({
   tapahtumat,
   henkilot,
+  config,
   getJarjestys,
   setTapahtumat,
   setHenkilot,
@@ -25,8 +26,9 @@ const Muokkaaja = ({
         uusi.push(`;${paivat[t.paiva]}`)
         paiva = t.paiva
       }
+      const hlo = config.montahenkiloa ? `${t.data.hlo} ` : ''
       uusi.push(
-        `${muotoileAika(t.alkaa.h, t.alkaa.m)}-${muotoileAika(t.loppuu.h, t.loppuu.m)} ${t.data.hlo} ${t.nimi}`
+        `${muotoileAika(t.alkaa.h, t.alkaa.m)}-${muotoileAika(t.loppuu.h, t.loppuu.m)} ${hlo}${t.nimi}`
       )
     }
     setTekstilaatikko(uusi.join('\n'))
@@ -105,7 +107,9 @@ const Muokkaaja = ({
       const ekaVali = rivi.indexOf(' ')
       if (ekaVali < 0) {
         virhe(
-          'Välilyönti puuttuu. Syötä rivi muodossa "kellonaika henkilö tapahtuma".',
+          config.montahenkiloa
+            ? 'Välilyönti puuttuu. Syötä rivi muodossa "kellonaika henkilö tapahtuma".'
+            : 'Välilyönti puuttuu. Syötä rivi muodossa "kellonaika tapahtuma".',
           i
         )
         return
@@ -122,7 +126,9 @@ const Muokkaaja = ({
       if (!alkaa) return
       const loppuu = tarkistaAjat(rivi.slice(viiva + 1, ekaVali), 'Loppumis', i)
       if (!loppuu) return
-      const tokaVali = rivi.indexOf(' ', ekaVali + 1)
+      const tokaVali = config.montahenkiloa
+        ? rivi.indexOf(' ', ekaVali + 1)
+        : ekaVali
       if (tokaVali < 0) {
         virhe(
           'Välilyönti puuttuu. Syötä rivi muodossa "kellonaika henkilö tapahtuma".',
@@ -130,10 +136,13 @@ const Muokkaaja = ({
         )
         return
       }
-      const hlo = rivi.slice(ekaVali + 1, tokaVali)
-      if (!hlo) {
-        virhe('Syötä henkilön nimi.', i)
-        return
+      let hlo = null
+      if (config.montahenkiloa) {
+        hlo = rivi.slice(ekaVali + 1, tokaVali)
+        if (!hlo) {
+          virhe('Syötä henkilön nimi.', i)
+          return
+        }
       }
       const nimi = rivi.slice(tokaVali + 1)
       if (!nimi) {
@@ -200,27 +209,36 @@ const Muokkaaja = ({
 
   return (
     <div style={{ textAlign: 'center' }}>
-      <h3>Nimet</h3>
-      <strong>
-        Aloita syöttämällä henkilöiden nimet tähän laatikkoon omille riveilleen
-      </strong>
-      <textarea
-        className="napillinenlaatikko"
-        value={henkilolaatikko}
-        onChange={event => {
-          setHenkilolaatikko(event.target.value)
-          setHenkilolaatikkoaMuokattu(true)
-        }}
-      ></textarea>
-      <button onClick={tallennaHenkilot} disabled={!henkilolaatikkoaMuokattu}>
-        Tallenna
-      </button>
+      {config.montahenkiloa && (
+        <>
+          <h3>Nimet</h3>
+          <strong>
+            Aloita syöttämällä henkilöiden nimet tähän laatikkoon omille
+            riveilleen
+          </strong>
+          <textarea
+            className="napillinenlaatikko"
+            value={henkilolaatikko}
+            onChange={event => {
+              setHenkilolaatikko(event.target.value)
+              setHenkilolaatikkoaMuokattu(true)
+            }}
+          ></textarea>
+          <button
+            onClick={tallennaHenkilot}
+            disabled={!henkilolaatikkoaMuokattu}
+          >
+            Tallenna
+          </button>
+        </>
+      )}
       <div className="jaettulaatikko">
         <h3 className="laatikonotsikko">Tapahtumat</h3>
         <div>
           Syötä viikko-ohjelma muodossa{' '}
           <code className="ib">
-            Alkamisaika-loppumisaika Henkilö Tapahtuman nimi
+            Alkamisaika-loppumisaika {config.montahenkiloa && 'Henkilö'}{' '}
+            Tapahtuman nimi
           </code>{' '}
           Syötä ajat muodossa <code className="ib">tunnit:minuutit</code> Erota
           viikonpäivät merkinnällä <code className="ib">;Viikonpäivä</code>
@@ -272,7 +290,7 @@ const Muokkaaja = ({
                   <th>Alkaa</th>
                   <th>Loppuu</th>
                   <th>Tapahtuman nimi</th>
-                  <th>Henkilö</th>
+                  {config.montahenkiloa && <th>Henkilö</th>}
                   <th>Väri</th>
                   <th>Lisätiedot</th>
                 </tr>
@@ -313,16 +331,18 @@ const Muokkaaja = ({
                         onChange={onChange(t, 'nimi')}
                       />
                     </td>
-                    <td>
-                      <select
-                        value={t.data.hlo}
-                        onChange={onChange(t, 'hlo', { data: true })}
-                      >
-                        {henkilot.map(h => (
-                          <option key={h}>{h}</option>
-                        ))}
-                      </select>
-                    </td>
+                    {config.montahenkiloa && (
+                      <td>
+                        <select
+                          value={t.data.hlo}
+                          onChange={onChange(t, 'hlo', { data: true })}
+                        >
+                          {henkilot.map(h => (
+                            <option key={h}>{h}</option>
+                          ))}
+                        </select>
+                      </td>
+                    )}
                     <td>
                       <input
                         type="color"

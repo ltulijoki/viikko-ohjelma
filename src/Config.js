@@ -16,6 +16,21 @@ const Config = ({ config, setConfig, poista }) => {
           />
         </label>
       </div>
+      <div>
+        <label>
+          <input
+            type="checkbox"
+            checked={config.montahenkiloa}
+            onChange={event =>
+              setConfig({
+                ...config,
+                montahenkiloa: event.target.checked,
+              })
+            }
+          />
+          Monta henkilöä
+        </label>
+      </div>
       <div className="tekstikentta">
         <label>
           <span className="teksti">Fonttikoko</span>
@@ -124,6 +139,7 @@ export const asetuslista = () => ({
   paivat: Array(7).fill(true),
   alkaa: 0,
   loppuu: 23,
+  montahenkiloa: true,
 })
 
 export default Config

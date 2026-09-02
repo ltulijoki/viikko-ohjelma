@@ -52,7 +52,8 @@ const App = () => {
       )
     )
 
-  const getSarake = t => henkilot.indexOf(t.data.hlo)
+  const getSarake = t =>
+    config.montahenkiloa ? henkilot.indexOf(t.data.hlo) : 0
   const getJarjestys = (a, b) => {
     const paivaEro = a.paiva - b.paiva
     if (paivaEro) return paivaEro
@@ -122,6 +123,7 @@ const App = () => {
           <Muokkaaja
             tapahtumat={tapahtumat}
             henkilot={henkilot}
+            config={config}
             getJarjestys={getJarjestys}
             setTapahtumat={setTapahtumat}
             setHenkilot={setHenkilot}
@@ -136,7 +138,7 @@ const App = () => {
             Tapahtuma={Tapahtuma}
             otsikko={config.otsikko}
             config={{
-              sarakkeet: henkilot.length,
+              sarakkeet: config.montahenkiloa ? henkilot.length : 1,
               getSarake,
               paivat: config.paivat,
               alkaa: config.alkaa,
